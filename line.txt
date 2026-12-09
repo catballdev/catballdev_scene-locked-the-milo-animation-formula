@@ -1,0 +1,5 @@
+LOCKS: Milo=ginger tabby, M-brow, nicked left ear, brass bell, wet fur. Look=24fps 2.39:1 gouache-cel, slate rain (#1F3342) vs 2400K amber (#FF9D2E). Sound=unbroken rain bed (-18LUFS), wet paw taps, rising 180Hz lantern hum.
+TOOLS: Flux.1-dev (CFG 3.5, 28 steps, seed 4109) + IP-Adapter 0.85 + Canny 0.7 -> Wan2.1 I2V (5s, 24fps, motion 0.4, CFG 6.5, start/end lock) -> AudioLDM2 -> Resolve (ACEScct, 0.25 halation, 35mm grain).
+PROMPT: "[SHOT|LENS] Milo(seed4109, ginger tabby, nicked left ear, brass bell) [ACTION], diagonal rain, cobble mirror, gouache-cel, 2400K rim vs slate --no healed ear, dry fur, spare tail"
+WORKFLOW: 1.Lock 3-view sheet. 2.Pin start/end frames. 3.Bridge via I2V; re-roll ear/bell drift. 4.Crossfade rain bed. 5.Bake ACEScct bloom.
+SCENES: S1 Street(35mm): darts under eaves, ears flat. S2 Puddle(50mm): ripples betray a drowned lantern. S3 Alley(24mm): claw hooks brass bail. S4 Glow(85mm): latch pops—2400K bloom warms his whiskers; still soaked, Milo owns the night.
