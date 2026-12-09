@@ -1,4 +1,4 @@
-"""Deterministic runner that copies line.txt into the grading output directory."""
+"""Stage the competition formula from line.txt into entry.txt deterministically."""
 
 import os
 from pathlib import Path
@@ -11,14 +11,14 @@ def resolve_output_dir() -> Path:
 
 def main() -> None:
     """Copy line.txt verbatim to entry.txt with world-readable permissions."""
-    # Resolve relative to this script so execution works from any working directory.
-    source_path = Path(__file__).resolve().parent / "line.txt"
+    # Anchor to this file's directory so external grading working dirs still find line.txt.
+    formula_path = Path(__file__).resolve().parent / "line.txt"
     output_dir = resolve_output_dir()
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Write raw bytes untouched so UTF-8 and line endings match line.txt, then set 0644.
     entry_path = output_dir / "entry.txt"
-    entry_path.write_bytes(source_path.read_bytes())
+    entry_path.write_bytes(formula_path.read_bytes())
     os.chmod(entry_path, 0o644)
 
 
